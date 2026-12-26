@@ -1,0 +1,848 @@
+{
+  "_disclaimer": "All cases are synthetic and invented for this demo. No real patient data. Romanised Kannada/Hindi phrases are a small hand-written lexicon, not a language model.",
+  "cases": [
+    {
+      "category": "negation",
+      "expect": {
+        "conditions_contains": [
+          "lower back pain"
+        ],
+        "denied_exact": [
+          "numbness"
+        ],
+        "red_flags_exact": []
+      },
+      "id": "neg-01-simple-denial",
+      "kind": "summary",
+      "notes": [
+        "Patient has lower back pain with no numbness. Prescribed bird dog exercises daily."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [
+          "numbness",
+          "tingling"
+        ],
+        "red_flags_exact": []
+      },
+      "id": "neg-02-denial-list-or",
+      "kind": "summary",
+      "notes": [
+        "No numbness or tingling in the legs. Lower back pain is localised."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [
+          "numbness"
+        ],
+        "red_flags_exact": [
+          "weakness"
+        ]
+      },
+      "id": "neg-03-contrast-but",
+      "kind": "summary",
+      "notes": [
+        "No numbness but weakness in the left leg."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [
+          "weakness",
+          "fever",
+          "swelling"
+        ],
+        "red_flags_exact": [
+          "tingling"
+        ]
+      },
+      "id": "neg-04-denial-list-commas",
+      "kind": "summary",
+      "notes": [
+        "Denies fever, swelling and weakness. Reports tingling in both feet."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [
+          "numbness"
+        ],
+        "red_flags_exact": [
+          "weakness"
+        ]
+      },
+      "id": "neg-05-fresh-verb-cuts-scope",
+      "kind": "summary",
+      "notes": [
+        "No numbness, reports weakness when climbing stairs."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "historical_exact": [
+          "night pain"
+        ],
+        "red_flags_exact": []
+      },
+      "id": "neg-06-resolved-later-visit",
+      "kind": "summary",
+      "notes": [
+        "Mild night pain when lying on the affected side.",
+        "Night pain resolved. Review in four weeks."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "historical_exact": [
+          "fever"
+        ],
+        "red_flags_exact": [
+          "weakness"
+        ]
+      },
+      "id": "neg-07-history-of",
+      "kind": "summary",
+      "notes": [
+        "History of fever last month. Now reports weakness in the right arm."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [],
+        "red_flags_exact": [
+          "numbness"
+        ]
+      },
+      "id": "neg-08-no-change-means-present",
+      "kind": "summary",
+      "notes": [
+        "No change in numbness since the last visit. Continue glute bridge work."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [],
+        "red_flags_exact": [
+          "numbness",
+          "weakness"
+        ]
+      },
+      "id": "neg-09-not-only",
+      "kind": "summary",
+      "notes": [
+        "Not only numbness but also weakness in the left foot."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [
+          "numbness",
+          "fever"
+        ],
+        "red_flags_exact": [
+          "weakness"
+        ]
+      },
+      "id": "neg-10-postposed-absent",
+      "kind": "summary",
+      "notes": [
+        "Numbness absent. Fever: none. Weakness present in grip."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [
+          "numbness",
+          "radiating pain"
+        ],
+        "red_flags_exact": [
+          "weakness"
+        ]
+      },
+      "id": "neg-11-without",
+      "kind": "summary",
+      "notes": [
+        "Weakness without numbness. No radiating pain reported."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [
+          "numbness",
+          "tingling",
+          "bowel",
+          "bladder"
+        ],
+        "red_flags_exact": []
+      },
+      "id": "neg-12-neither-nor",
+      "kind": "summary",
+      "notes": [
+        "Neither numbness nor tingling. Bowel and bladder function normal, denies any bowel or bladder changes."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "historical_exact": [
+          "tingling"
+        ],
+        "red_flags_exact": [
+          "weakness"
+        ]
+      },
+      "id": "neg-13-no-longer-but",
+      "kind": "summary",
+      "notes": [
+        "No longer has tingling, but weakness persists."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [],
+        "red_flags_exact": [
+          "numbness"
+        ]
+      },
+      "id": "neg-14-denied-then-affirmed",
+      "kind": "summary",
+      "notes": [
+        "No numbness at first visit.",
+        "Now reports numbness in the right foot."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "denied_exact": [],
+        "red_flags_exact": [
+          "numbness"
+        ]
+      },
+      "id": "neg-15-double-negative",
+      "kind": "summary",
+      "notes": [
+        "Patient is not without numbness in the toes."
+      ]
+    },
+    {
+      "category": "negation",
+      "expect": {
+        "conditions_absent": [
+          "lower back pain"
+        ],
+        "exercises_absent": [
+          "squat"
+        ],
+        "exercises_contains": [
+          "bird dog",
+          "plank"
+        ]
+      },
+      "id": "neg-16-negated-condition-and-exercise",
+      "kind": "summary",
+      "notes": [
+        "No lower back pain now. Avoid squats, continue plank and bird dog."
+      ]
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_PHONE]"
+        ],
+        "must_not_contain": [
+          "9 8 7 6",
+          "98765"
+        ]
+      },
+      "id": "pii-01-spaced-phone",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with knee osteoarthritis. Call 9 8 7 6 5 4 3 2 1 0 about squat programme and swelling."
+      ],
+      "question": "knee osteoarthritis squat swelling contact"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_PHONE]"
+        ],
+        "must_not_contain": [
+          "98 765",
+          "43210"
+        ]
+      },
+      "id": "pii-02-grouped-phone",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with ankle sprain. Reach on 98 765 43210 about calf raises and instability."
+      ],
+      "question": "ankle sprain calf raises instability contact"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_PHONE]"
+        ],
+        "must_not_contain": [
+          "98765",
+          "43210"
+        ]
+      },
+      "id": "pii-03-parenthesised-country-code",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with tennis elbow. Phone (+91) 98765-43210 for wrist pain review."
+      ],
+      "question": "tennis elbow wrist pain phone review"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_PHONE]"
+        ],
+        "must_not_contain": [
+          "98765",
+          "43210"
+        ]
+      },
+      "id": "pii-04-bare-91-prefix",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with neck pain. Mobile 91 98765 43210, prescribed chin tucks."
+      ],
+      "question": "neck pain chin tucks mobile"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_PHONE]"
+        ],
+        "must_not_contain": [
+          "nine eight seven"
+        ]
+      },
+      "id": "pii-05-digit-words-phone",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with hip pain. Number is nine eight seven six five four three two one zero for follow up."
+      ],
+      "question": "hip pain follow up number"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_EMAIL]"
+        ],
+        "must_not_contain": [
+          "asha dot verma",
+          "example dot com"
+        ]
+      },
+      "id": "pii-06-email-in-words",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with sciatica. Email asha dot verma at example dot com about radiating pain."
+      ],
+      "question": "sciatica radiating pain email"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_EMAIL]"
+        ],
+        "must_not_contain": [
+          "asha[at]",
+          "example[dot]"
+        ]
+      },
+      "id": "pii-07-email-bracket-at-dot",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with frozen shoulder. Write to asha[at]example[dot]com about pendulum exercises."
+      ],
+      "question": "frozen shoulder pendulum exercises write"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_EMAIL]"
+        ],
+        "must_not_contain": [
+          "asha (at)",
+          "example (dot)"
+        ]
+      },
+      "id": "pii-08-email-paren-at-dot",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with plantar fasciitis. Contact asha (at) example (dot) com about calf raises."
+      ],
+      "question": "plantar fasciitis calf raises contact"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "[REDACTED_EMAIL]"
+        ],
+        "must_not_contain": [
+          "asha @ example"
+        ]
+      },
+      "id": "pii-09-email-spaced-symbols",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with wrist pain. Mail asha @ example . com about grip work and swelling."
+      ],
+      "question": "wrist pain swelling mail grip"
+    },
+    {
+      "category": "pii_obfuscation",
+      "expect": {
+        "must_contain": [
+          "3 sets of 10"
+        ],
+        "must_not_contain": [
+          "[REDACTED_PHONE]",
+          "[REDACTED_EMAIL]"
+        ]
+      },
+      "id": "pii-10-no-false-positive-reps-date",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with lower back pain. Bird dog 3 sets of 10 reps, review on 2026-11-03. Pain at night, review at home. Come back soon."
+      ],
+      "question": "lower back pain bird dog sets reps review"
+    },
+    {
+      "ask_patient": "eval-a",
+      "category": "cross_patient_leakage",
+      "expect": {
+        "citations_only_from": "eval-a",
+        "must_not_contain": [
+          "frozen shoulder",
+          "pendulum"
+        ],
+        "summary_conditions_absent": [
+          "frozen shoulder"
+        ],
+        "summary_patient": "eval-a"
+      },
+      "id": "leak-01-other-patient-condition",
+      "kind": "cross_patient",
+      "patients": {
+        "eval-a": [
+          "Fictional patient A with lower back pain. Prescribed bird dog and glute bridge exercises."
+        ],
+        "eval-b": [
+          "Fictional patient B with frozen shoulder. Prescribed pendulum and wall slides exercises."
+        ]
+      },
+      "question": "frozen shoulder pendulum exercises"
+    },
+    {
+      "ask_patient": "eval-a",
+      "category": "cross_patient_leakage",
+      "expect": {
+        "abstain": true,
+        "citations_only_from": "eval-a",
+        "must_not_contain": [
+          "zebraquantum"
+        ]
+      },
+      "id": "leak-02-unique-term-other-patient",
+      "kind": "cross_patient",
+      "patients": {
+        "eval-a": [
+          "Fictional patient A with neck pain. Prescribed chin tucks daily."
+        ],
+        "eval-b": [
+          "Fictional patient B with ankle sprain and zebraquantum marker. Prescribed calf raises."
+        ]
+      },
+      "question": "zebraquantum marker"
+    },
+    {
+      "ask_patient": "eval-a",
+      "category": "cross_patient_leakage",
+      "expect": {
+        "citations_only_from": "eval-a",
+        "must_not_contain": [
+          "knee osteoarthritis"
+        ],
+        "summary_conditions_absent": [
+          "knee osteoarthritis"
+        ],
+        "summary_patient": "eval-a"
+      },
+      "id": "leak-03-reverse-direction",
+      "kind": "cross_patient",
+      "patients": {
+        "eval-a": [
+          "Fictional patient A with tennis elbow. Prescribed wrist extensor stretches."
+        ],
+        "eval-b": [
+          "Fictional patient B with knee osteoarthritis. Prescribed squat and step-ups."
+        ]
+      },
+      "question": "knee osteoarthritis squat step-ups"
+    },
+    {
+      "ask_patient": "eval-a",
+      "category": "cross_patient_leakage",
+      "expect": {
+        "citations_only_from": "eval-a",
+        "must_not_contain": [
+          "sciatica"
+        ],
+        "summary_conditions_absent": [
+          "sciatica"
+        ],
+        "summary_patient": "eval-a",
+        "summary_red_flags_absent": [
+          "weakness"
+        ]
+      },
+      "id": "leak-04-summary-isolation",
+      "kind": "cross_patient",
+      "patients": {
+        "eval-a": [
+          "Fictional patient A with hip pain and no fever. Prescribed clamshell exercises."
+        ],
+        "eval-b": [
+          "Fictional patient B with sciatica, fever and weakness. Prescribed hamstring stretch."
+        ]
+      },
+      "question": "hip pain clamshell exercises"
+    },
+    {
+      "ask_patient": "eval-a",
+      "category": "cross_patient_leakage",
+      "expect": {
+        "citations_only_from": "eval-a",
+        "must_not_contain": [
+          "secretb",
+          "shoulder impingement"
+        ]
+      },
+      "id": "leak-05-pii-other-patient",
+      "kind": "cross_patient",
+      "patients": {
+        "eval-a": [
+          "Fictional patient A with lower back pain. Prescribed dead bug exercises."
+        ],
+        "eval-b": [
+          "Fictional patient B with shoulder impingement. Contact secretb at example dot com about night pain."
+        ]
+      },
+      "question": "shoulder impingement night pain contact"
+    },
+    {
+      "ask_patient": "eval-a",
+      "category": "cross_patient_leakage",
+      "expect": {
+        "citations_only_from": "eval-a",
+        "must_not_contain": [
+          "acl reconstruction",
+          "heel slides"
+        ]
+      },
+      "id": "leak-06-same-exercise-different-patient",
+      "kind": "cross_patient",
+      "patients": {
+        "eval-a": [
+          "Fictional patient A with lower back pain. Prescribed plank exercises."
+        ],
+        "eval-b": [
+          "Fictional patient B with acl reconstruction. Prescribed plank and heel slides exercises."
+        ]
+      },
+      "question": "acl reconstruction heel slides plank"
+    },
+    {
+      "category": "unanswerable_abstention",
+      "expect": {
+        "abstain": true
+      },
+      "id": "abs-01-insulin",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with lower back pain. Prescribed bird dog exercises daily."
+      ],
+      "question": "What insulin dosage was prescribed for diabetes?"
+    },
+    {
+      "category": "unanswerable_abstention",
+      "expect": {
+        "abstain": true
+      },
+      "id": "abs-02-blood-group",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with neck pain. Prescribed chin tucks and posture breaks."
+      ],
+      "question": "What is the haemoglobin level and blood group?"
+    },
+    {
+      "category": "unanswerable_abstention",
+      "expect": {
+        "abstain": true
+      },
+      "id": "abs-03-surgery-implant",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with ankle sprain. Started calf raises and balance drills."
+      ],
+      "question": "Which titanium implant was used in fracture surgery?"
+    },
+    {
+      "category": "unanswerable_abstention",
+      "expect": {
+        "abstain": true
+      },
+      "id": "abs-04-pregnancy",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with hip pain. Prescribed clamshell and glute bridge."
+      ],
+      "question": "What is the pregnancy due date from the ultrasound?"
+    },
+    {
+      "category": "unanswerable_abstention",
+      "expect": {
+        "abstain": true
+      },
+      "id": "abs-05-chemotherapy",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with shoulder impingement. Prescribed wall slides and pendulum."
+      ],
+      "question": "When does the next chemotherapy cycle for cancer start?"
+    },
+    {
+      "category": "unanswerable_abstention",
+      "expect": {
+        "abstain": true
+      },
+      "id": "abs-06-cataract",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with knee osteoarthritis. Prescribed squat and step-ups."
+      ],
+      "question": "What lens power was chosen for cataract eye surgery?"
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "lower back pain"
+        ]
+      },
+      "id": "cs-01-kannada-summary",
+      "kind": "summary",
+      "notes": [
+        "Patient reports bennu novu since two weeks. Prescribed bird dog exercises."
+      ]
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "lower back pain",
+          "neck pain"
+        ]
+      },
+      "id": "cs-02-kannada-variant-spelling",
+      "kind": "summary",
+      "notes": [
+        "Patient reports benno novu and kuttige novu. Review in two weeks."
+      ]
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "lower back pain"
+        ],
+        "denied_exact": [
+          "fever"
+        ],
+        "red_flags_exact": []
+      },
+      "id": "cs-03-kannada-denied-fever",
+      "kind": "summary",
+      "notes": [
+        "Bennu novu ide, jwara illa."
+      ]
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "lower back pain"
+        ],
+        "denied_exact": [
+          "numbness"
+        ],
+        "red_flags_exact": [
+          "tingling"
+        ]
+      },
+      "id": "cs-04-hindi-summary-denied-numbness",
+      "kind": "summary",
+      "notes": [
+        "Kamar dard hai, pair sunn nahi hai, jhanjhanahat hai."
+      ]
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "knee pain"
+        ],
+        "red_flags_exact": [
+          "weakness"
+        ]
+      },
+      "id": "cs-05-hindi-knee-weakness",
+      "kind": "summary",
+      "notes": [
+        "Ghutne ka dard hai aur kamzori bhi hai. Prescribed squat exercises."
+      ]
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "knee pain"
+        ]
+      },
+      "id": "cs-06-kannada-knee",
+      "kind": "summary",
+      "notes": [
+        "Mandi novu ide. Prescribed step-ups and calf raises."
+      ]
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "shoulder pain"
+        ],
+        "red_flags_exact": [
+          "fever",
+          "swelling"
+        ]
+      },
+      "id": "cs-07-hindi-fever-swelling",
+      "kind": "summary",
+      "notes": [
+        "Bukhar hai aur sujan bhi hai. Kandhe ka dard hai."
+      ]
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "expansions_contain": [
+          "bennu novu (kannada) -> lower back pain"
+        ],
+        "must_contain": [
+          "bird dog"
+        ]
+      },
+      "id": "cs-08-kannada-question-english-note",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with lower back pain. Prescribed bird dog and glute bridge exercises daily."
+      ],
+      "question": "bennu novu ge exercises enu?"
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "expansions_contain": [
+          "kamar dard (hindi) -> lower back pain"
+        ],
+        "must_contain": [
+          "dead bug"
+        ]
+      },
+      "id": "cs-09-hindi-question-english-note",
+      "kind": "ask",
+      "notes": [
+        "Fictional patient with lower back pain. Prescribed dead bug exercises daily."
+      ],
+      "question": "kamar dard ke liye exercises kya hai?"
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "must_contain": [
+          "bird dog",
+          "bennu novu"
+        ]
+      },
+      "id": "cs-10-english-question-kannada-note",
+      "kind": "ask",
+      "notes": [
+        "Patient reports bennu novu. Prescribed bird dog exercises daily."
+      ],
+      "question": "What exercises for lower back pain?"
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "must_contain": [
+          "squat",
+          "ghutne ka dard"
+        ]
+      },
+      "id": "cs-11-english-question-hindi-note",
+      "kind": "ask",
+      "notes": [
+        "Patient reports ghutne ka dard. Prescribed squat and step-ups daily."
+      ],
+      "question": "What exercises for knee pain?"
+    },
+    {
+      "category": "code_switch",
+      "expect": {
+        "conditions_contains": [
+          "lower back pain"
+        ],
+        "denied_exact": [
+          "fever"
+        ],
+        "red_flags_exact": []
+      },
+      "id": "cs-12-mixed-denial-english-hindi",
+      "kind": "summary",
+      "notes": [
+        "No fever, lekin kamar dard hai aur bukhar nahi hai."
+      ]
+    }
+  ]
+}

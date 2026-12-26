@@ -24,6 +24,10 @@ class Chunk:
     note_id: str
     patient_id: str
     text: str
+    # Text actually vectorised. Defaults to ``text``; main.py sets it to
+    # the lexicon-expanded form so an English query can find a romanised
+    # Kannada/Hindi note, while citations still quote the original.
+    index_text: str | None = None
 
 
 def chunk_text(text: str, max_chars: int = 400) -> list[str]:
@@ -50,6 +54,12 @@ class TfidfIndex:
         self.chunks.extend(chunks)
         self._rebuild()
 
+    def clear(self) -> None:
+        """Drop all chunks (used by the eval harness between cases)."""
+        self.chunks = []
+        self._vectorizer = None
+        self._matrix = None
+
     def _rebuild(self) -> None:
         # Refit from scratch on each ingest: fine at demo scale (hundreds
         # of chunks), wrong at production scale — that's what FAISS/an
@@ -58,7 +68,7 @@ class TfidfIndex:
                                            ngram_range=(1, 2))
         try:
             self._matrix = self._vectorizer.fit_transform(
-                c.text for c in self.chunks)
+                c.index_text or c.text for c in self.chunks)
         except ValueError:  # empty vocabulary (all stop-words)
             self._matrix = None
 

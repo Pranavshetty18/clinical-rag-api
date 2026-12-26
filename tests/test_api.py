@@ -78,7 +78,10 @@ def test_summary_structure():
     assert body["note_count"] == 1
     assert "lower back pain" in body["conditions"]
     assert "bird dog" in body["exercises"]
-    assert "numbness" in body["red_flags"]
+    # The note says "no numbness": it must be denied, NOT flagged.
+    # (This assertion previously expected the negation bug.)
+    assert "numbness" not in body["red_flags"]
+    assert "numbness" in body["denied_red_flags"]
     assert any("two weeks" in f for f in body["follow_up"])
 
 
@@ -106,3 +109,12 @@ def test_demo_sample_loads_and_answers():
     assert sum(p["notes_ingested"] for p in r.json()) == 5
     r = client.get("/notes/patient-002/summary")
     assert "shoulder impingement" in r.json()["conditions"]
+    # Sample patient-001 denies numbness/tingling/radiating pain, and
+    # patient-002's night pain resolved by visit 2.
+    s1 = client.get("/notes/patient-001/summary").json()
+    assert s1["red_flags"] == []
+    assert set(s1["denied_red_flags"]) == {
+        "numbness", "tingling", "radiating pain"}
+    s2 = r.json()
+    assert "night pain" not in s2["red_flags"]
+    assert "night pain" in s2["historical_red_flags"]

@@ -12,6 +12,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 
+from .lexicon import expand_in_place, expand_query
 from .redaction import redact
 from .retrieval import Chunk, TfidfIndex, chunk_text
 from .schemas import (AskRequest, AskResponse, Citation, IngestRequest,
@@ -39,9 +40,14 @@ def _ingest(patient_id: str, notes: list) -> IngestResponse:
         clean = redact(note.text)  # redact BEFORE storage
         NOTES.setdefault(patient_id, []).append(clean)
         for i, piece in enumerate(chunk_text(clean)):
+            # Index the lexicon-expanded form (romanised Kannada/Hindi
+            # symptom phrases -> canonical English) so English queries
+            # find code-switched notes; citations quote the original.
+            expanded, _ = expand_in_place(piece)
             new_chunks.append(Chunk(chunk_id=f"{note_id}#{i}",
                                     note_id=note_id,
-                                    patient_id=patient_id, text=piece))
+                                    patient_id=patient_id, text=piece,
+                                    index_text=expanded))
         note_ids.append(note_id)
     INDEX.add(new_chunks)
     return IngestResponse(patient_id=patient_id,
@@ -99,13 +105,61 @@ def compose_answer(question: str, hits: list[tuple[Chunk, float]]) -> str:
     return " ".join(sentences[:3])
 
 
+# Generic words that must not, on their own, count as evidence. Without
+# this gate, "What insulin dosage was prescribed for diabetes?" matches
+# a back-pain note purely on "prescribed" and answers irrelevantly
+# instead of abstaining (caught by eval case abs-01).
+GENERIC_QUERY_WORDS = {
+    "what", "when", "where", "which", "who", "how", "was", "were",
+    "the", "for", "and", "with", "patient", "fictional", "prescribed",
+    "prescribe", "reported", "reports", "report", "given", "does",
+    "did", "has", "have", "any", "about", "contact", "review",
+    "follow", "daily", "exercises", "exercise",
+}
+
+
+def _stem(word: str) -> str:
+    for suffix in ("ing", "ed", "es", "s"):
+        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+            return word[: -len(suffix)]
+    return word
+
+
+def has_content_overlap(question: str,
+                        hits: list[tuple[Chunk, float]]) -> bool:
+    """True iff a non-generic query term appears in a retrieved chunk.
+
+    Lexical grounding gate for abstention: TF-IDF score alone is fooled
+    by generic-word overlap. Trade-off: a synonym-only question with no
+    shared vocabulary ("lumbar" vs "lower back") abstains -- honest
+    failure over a confident irrelevant answer, and exactly what an
+    embeddings upgrade would need to beat on this eval set.
+    """
+    terms = {_stem(w) for w in re.findall(r"[a-z]{3,}", question.lower())
+             if w not in GENERIC_QUERY_WORDS}
+    if not terms:
+        return bool(hits)
+    chunk_terms: set[str] = set()
+    for chunk, _score in hits:
+        text = chunk.index_text or chunk.text
+        chunk_terms.update(_stem(w)
+                           for w in re.findall(r"[a-z]{3,}", text.lower()))
+    return bool(terms & chunk_terms)
+
+
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
     if req.patient_id is not None and req.patient_id not in NOTES:
         raise HTTPException(status_code=404,
                             detail=f"Unknown patient_id: {req.patient_id}")
-    hits = INDEX.search(req.question, top_k=req.top_k,
+    # Transparent code-switch query expansion: canonical English terms
+    # are appended for romanised Kannada/Hindi phrases, and the exact
+    # expansions are returned in the response (query_expansions).
+    expanded_question, expansions = expand_query(req.question)
+    hits = INDEX.search(expanded_question, top_k=req.top_k,
                         patient_id=req.patient_id)
+    if hits and not has_content_overlap(expanded_question, hits):
+        hits = []  # generic-word overlap only: abstain, don't guess
     citations = [
         Citation(note_id=c.note_id, chunk_id=c.chunk_id,
                  patient_id=c.patient_id, snippet=c.text,
@@ -118,9 +172,10 @@ def ask(req: AskRequest) -> AskResponse:
     if citations:
         confidence = min(0.95, citations[0].score
                          + 0.05 * (len(citations) - 1))
-    return AskResponse(answer=compose_answer(req.question, hits),
+    return AskResponse(answer=compose_answer(expanded_question, hits),
                        citations=citations,
                        confidence=round(confidence, 3),
+                       query_expansions=expansions,
                        disclaimer=DISCLAIMER)
 
 

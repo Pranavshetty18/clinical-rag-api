@@ -60,6 +60,9 @@ class AskResponse(BaseModel):
     confidence: float = Field(
         description="Heuristic from top retrieval score; NOT calibrated"
     )
+    # Transparent code-switch expansion, e.g.
+    # ["kamar dard (hindi) -> lower back pain"]. Empty if none applied.
+    query_expansions: list[str] = Field(default_factory=list)
     disclaimer: str
 
 
@@ -69,5 +72,10 @@ class SummaryResponse(BaseModel):
     conditions: list[str]
     exercises: list[str]
     red_flags: list[str]
+    # Added fields (backward compatible): red flags explicitly denied
+    # ("no numbness") and ones resolved/historical ("night pain
+    # resolved"), kept separate from currently affirmed red_flags.
+    denied_red_flags: list[str] = Field(default_factory=list)
+    historical_red_flags: list[str] = Field(default_factory=list)
     follow_up: list[str]
     disclaimer: str
